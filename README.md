@@ -101,6 +101,16 @@ Portable Claude Code overlay — devcontainer-ready, hook-protected, multi-agent
 - Supply-chain pinnable via env vars (`SERENA_REF`, `CLAUDE_CLI_SHA256`); atomic stage-and-rename install
 - GitHub Codespaces / devcontainer entry point: open in container → post-create runs install.sh → `claude`
 
+### [toledo-cursus-sync](https://github.com/Bruce188/toledo-cursus-sync)
+Agent skill (SKILL.md standard) for Associatie KU Leuven students — archives all Toledo (Blackboard Ultra) course material per study phase and indexes it for LLM agents
+- Works in Claude, OpenCode, Codex and Antigravity: page JS runs in the student's own logged-in browser (Claude in Chrome, Chrome DevTools MCP `--autoConnect`, Playwright MCP), so SSO/2FA stays with the user
+- Blackboard REST crawler: attachments, embedded files and Ultra text pages, packed per course into an in-browser STORE zip (no dependencies); ISP-driven phase mapping and temporary self-enrollment/unenrollment for courses from other years
+- Dedup-safe extraction (name+size match, never overwrites) and merging with existing course folders
+- Layered index: INDEX.md → README per course (titles + headings per file) → full text per page/slide, plus SQLite FTS5 (BM25) search over ~20k sections in ~0.15 s
+- Incremental, interrupt-safe indexer (atomic writes, per-course resume, skips installed software) built for slow OneDrive mounts
+- Token-lean: ~3 KB SKILL.md, scripts loaded via a one-line jsDelivr loader pinned to a commit
+- CI/CD on GitHub Actions: CDP portability test against a mocked Toledo, indexer tests on Ubuntu + Windows, pin-sync check, `.skill` package build + release on tag
+
 ## Experience
 
 **Super User** | UPS Belgium - Customs Brokerage Department
